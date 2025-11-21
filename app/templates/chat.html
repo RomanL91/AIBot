@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Чат с медицинским ассистентом{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <!-- Шапка -->
+    <div class="chat-header">
+        <h1>Медицинский ассистент-консультант</h1>
+        <div class="disclaimer">
+            ⚠️ <strong>Внимание!</strong> Этот сервис не ставит диагнозы и не заменяет визит к врачу. 
+            При ухудшении состояния обратитесь к специалисту немедленно.
+        </div>
+    </div>
+
+    <!-- Область чата -->
+    <div class="chat-messages" id="chatMessages">
+        <!-- Приветственное сообщение -->
+        <div class="message assistant-message">
+            <div class="message-content">
+                <strong>Ассистент:</strong><br>
+                Здравствуйте! Я медицинский консультант-ассистент. 
+                Могу помочь вам сориентироваться по симптомам и записаться к нужному специалисту.
+                Расскажите, что вас беспокоит?
+            </div>
+        </div>
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+        <div class="spinner"></div>
+        <span>Ассистент думает...</span>
+    </div>
+
+    <!-- Область предложений записи -->
+    <div class="suggestions-area" id="suggestionsArea" style="display: none;">
+        <h3>Доступные специалисты и время приема:</h3>
+        <div id="suggestionsList"></div>
+    </div>
+
+    <!-- Форма ввода -->
+    <div class="chat-input-area">
+        <textarea 
+            id="userInput" 
+            class="chat-input" 
+            placeholder="Опишите ваши симптомы..."
+            rows="3"
+        ></textarea>
+        <button id="sendButton" class="send-button">Отправить</button>
+    </div>
+</div>
+
+<!-- Модальное окно для записи -->
+<div id="bookingModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Запись к врачу</h2>
+        <div id="bookingForm">
+            <p><strong>Врач:</strong> <span id="modalDoctorName"></span></p>
+            <p><strong>Время:</strong> <span id="modalSlotTime"></span></p>
+            
+            <label for="patientName">Ваше имя:</label>
+            <input type="text" id="patientName" placeholder="Иван Иванов" required>
+            
+            <label for="patientSymptoms">Краткое описание жалоб:</label>
+            <textarea id="patientSymptoms" rows="3" placeholder="Опишите кратко симптомы..." required></textarea>
+            
+            <button id="confirmBooking" class="confirm-button">Подтвердить запись</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', path='/js/chat.js') }}"></script>
+{% endblock %}

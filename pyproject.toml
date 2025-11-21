@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "aibot"
+version = "0.1.0"
+description = ""
+authors = ["RomanL91 <dev_roman91@mail.ru>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "0.104.1"
+uvicorn = {version = "0.24.0", extras = ["standard"]}
+jinja2 = "3.1.2"
+pydantic = "2.5.0"
+pydantic-settings = "2.1.0"
+httpx = "0.25.2"
+numpy = "1.26.2"
+python-dotenv = "1.0.0"
+pypdf2 = "3.0.1"
+sentence-transformers = "2.7.0"
+filelock = "3.13.1"
+torch = "2.1.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
